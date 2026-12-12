@@ -1,0 +1,22 @@
+architectury {
+    common rootProject.enabled_platforms.split(',')
+}
+
+sourceSets.main.java.srcDirs += [rootProject.file('../shared/java')]
+sourceSets.test.java.srcDirs += [rootProject.file('../shared/test')]
+if (rootProject.gametest) {
+    sourceSets.main.java.srcDirs += [rootProject.file('gametest/common/java')]
+}
+
+dependencies {
+    modImplementation "net.fabricmc:fabric-loader:$rootProject.fabric_loader_version"
+    modCompileOnly("com.cobblemon:mod:$rootProject.cobblemon_version") { transitive = false }
+    modCompileOnly("maven.modrinth:serene-seasons:$rootProject.serene_seasons_fabric") { transitive = false }
+
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.10.2'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+test {
+    useJUnitPlatform()
+}

@@ -1,0 +1,82 @@
+plugins {
+    id 'com.gradleup.shadow'
+}
+
+architectury {
+    platformSetupLoomIde()
+    forge()
+}
+
+configurations {
+    common {
+        canBeResolved = true
+        canBeConsumed = false
+    }
+    compileClasspath.extendsFrom common
+    runtimeClasspath.extendsFrom common
+    developmentForge.extendsFrom common
+
+    shadowBundle {
+        canBeResolved = true
+        canBeConsumed = false
+    }
+}
+
+if (rootProject.gametest) {
+    sourceSets.main.java.srcDirs += [rootProject.file('gametest/forge/java')]
+    sourceSets.main.resources.srcDirs += [rootProject.file('gametest/forge/resources')]
+}
+
+dependencies {
+    forge "net.minecraftforge:forge:$rootProject.minecraft_version-$rootProject.forge_version"
+
+    modCompileOnly("com.cobblemon:forge:$rootProject.cobblemon_version") { transitive = false }
+
+    // Solo en las ejecuciones de desarrollo (nunca en el jar).
+    modLocalRuntime("com.cobblemon:forge:$rootProject.cobblemon_version") { transitive = false }
+    localRuntime "thedarkcolour:kotlinforforge:$rootProject.kotlin_for_forge_version"
+    if (rootProject.seasons == 'serene') {
+        modLocalRuntime("maven.modrinth:serene-seasons:$rootProject.serene_seasons_forge") { transitive = false }
+        modLocalRuntime("maven.modrinth:glitchcore:$rootProject.glitchcore_forge") { transitive = false }
+    }
+
+    common(project(path: ':common', configuration: 'namedElements')) { transitive = false }
+    shadowBundle project(path: ':common', configuration: 'transformProductionForge')
+}
+
+def gametestNamespace = rootProject.mod_id
+
+loom {
+    runs {
+        server {
+            runDir 'run-server'
+        }
+        gametest {
+            server()
+            name 'Game Test'
+            property 'forge.enableGameTest', 'true'
+            property 'forge.gameTestServer', 'true'
+            property 'forge.enabledGameTestNamespaces', gametestNamespace
+            runDir 'build/gametest'
+        }
+    }
+}
+
+processResources {
+    inputs.property 'version', project.version
+    filesMatching('META-INF/mods.toml') {
+        expand version: project.version
+    }
+}
+
+shadowJar {
+    configurations = [project.configurations.shadowBundle]
+    archiveClassifier = 'dev-shadow'
+    from(rootProject.file('../LICENSE')) {
+        rename { "${it}_sf_cobblemon_seasons" }
+    }
+}
+
+remapJar {
+    input.set shadowJar.archiveFile
+}

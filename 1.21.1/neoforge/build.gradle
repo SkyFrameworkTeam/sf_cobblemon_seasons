@@ -1,0 +1,86 @@
+plugins {
+    id 'com.gradleup.shadow'
+}
+
+architectury {
+    platformSetupLoomIde()
+    neoForge()
+}
+
+configurations {
+    common {
+        canBeResolved = true
+        canBeConsumed = false
+    }
+    compileClasspath.extendsFrom common
+    runtimeClasspath.extendsFrom common
+    developmentNeoForge.extendsFrom common
+
+    shadowBundle {
+        canBeResolved = true
+        canBeConsumed = false
+    }
+}
+
+repositories {
+    maven { url = 'https://maven.neoforged.net/releases/' }
+}
+
+if (rootProject.gametest) {
+    sourceSets.main.java.srcDirs += [rootProject.file('gametest/neoforge/java')]
+    sourceSets.main.resources.srcDirs += [rootProject.file('gametest/neoforge/resources')]
+}
+
+dependencies {
+    neoForge "net.neoforged:neoforge:$rootProject.neoforge_version"
+
+    modCompileOnly("com.cobblemon:neoforge:$rootProject.cobblemon_version") { transitive = false }
+
+    // Solo en las ejecuciones de desarrollo (nunca en el jar).
+    modLocalRuntime("com.cobblemon:neoforge:$rootProject.cobblemon_version") { transitive = false }
+    localRuntime "thedarkcolour:kotlinforforge-neoforge:$rootProject.kotlin_for_forge_version"
+    if (rootProject.seasons == 'serene') {
+        modLocalRuntime("maven.modrinth:serene-seasons:$rootProject.serene_seasons_neoforge") { transitive = false }
+        modLocalRuntime("maven.modrinth:glitchcore:$rootProject.glitchcore_neoforge") { transitive = false }
+    }
+
+    common(project(path: ':common', configuration: 'namedElements')) { transitive = false }
+    shadowBundle project(path: ':common', configuration: 'transformProductionNeoForge')
+}
+
+def gametestNamespace = rootProject.mod_id
+
+loom {
+    runs {
+        server {
+            runDir 'run-server'
+        }
+        gametest {
+            server()
+            name 'Game Test'
+            property 'neoforge.enableGameTest', 'true'
+            property 'neoforge.gameTestServer', 'true'
+            property 'neoforge.enabledGameTestNamespaces', gametestNamespace
+            runDir 'build/gametest'
+        }
+    }
+}
+
+processResources {
+    inputs.property 'version', project.version
+    filesMatching('META-INF/neoforge.mods.toml') {
+        expand version: project.version
+    }
+}
+
+shadowJar {
+    configurations = [project.configurations.shadowBundle]
+    archiveClassifier = 'dev-shadow'
+    from(rootProject.file('../LICENSE')) {
+        rename { "${it}_sf_cobblemon_seasons" }
+    }
+}
+
+remapJar {
+    input.set shadowJar.archiveFile
+}
