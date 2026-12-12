@@ -1,0 +1,19 @@
+{
+  "sf_cobblemon_seasons.command.reloaded": "Cobblemon Seasons config reloaded",
+  "sf_cobblemon_seasons.command.no_source": "No season mod (Serene Seasons / Fabric Seasons): spawns are not changed",
+  "sf_cobblemon_seasons.command.disabled": "Disabled in the config",
+  "sf_cobblemon_seasons.command.no_season_here": "There are no seasons here (tropical biome or dimension without seasons, %s): spawns are not changed",
+  "sf_cobblemon_seasons.command.season": "Season: %s (%s)",
+  "sf_cobblemon_seasons.command.mode": "Out of season: %s (×%s)",
+  "sf_cobblemon_seasons.command.types": "Types: %s",
+  "sf_cobblemon_seasons.command.species": "Species: %s",
+  "sf_cobblemon_seasons.command.species_seasons": "Species with their own season: %s",
+  "sf_cobblemon_seasons.command.none": "none",
+  "sf_cobblemon_seasons.mode.reduce": "reduced",
+  "sf_cobblemon_seasons.mode.block": "blocked",
+  "sf_cobblemon_seasons.mode.none": "unchanged",
+  "sf_cobblemon_seasons.season.spring": "Spring",
+  "sf_cobblemon_seasons.season.summer": "Summer",
+  "sf_cobblemon_seasons.season.autumn": "Autumn",
+  "sf_cobblemon_seasons.season.winter": "Winter"
+}
