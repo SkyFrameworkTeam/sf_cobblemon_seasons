@@ -1,0 +1,41 @@
+modLoader = "javafml"
+loaderVersion = "[47,)"
+license = "MIT"
+
+[[mods]]
+modId = "sf_cobblemon_seasons"
+version = "${version}"
+displayName = "Cobblemon Seasons"
+authors = "SkyFramework"
+logoFile = "assets/sf_cobblemon_seasons/icon.png"
+description = '''Changes Cobblemon spawns with the season (Serene Seasons).'''
+# Solo servidor: los clientes sin el mod pueden entrar.
+displayTest = "IGNORE_ALL_VERSION"
+
+[[dependencies.sf_cobblemon_seasons]]
+modId = "forge"
+mandatory = true
+versionRange = "[47,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.sf_cobblemon_seasons]]
+modId = "minecraft"
+mandatory = true
+versionRange = "[1.20.1,1.20.2)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.sf_cobblemon_seasons]]
+modId = "cobblemon"
+mandatory = true
+versionRange = "[1.5.0,)"
+ordering = "AFTER"
+side = "BOTH"
+
+[[dependencies.sf_cobblemon_seasons]]
+modId = "sereneseasons"
+mandatory = false
+versionRange = "*"
+ordering = "AFTER"
+side = "BOTH"
